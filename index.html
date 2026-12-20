@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Imovéis</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Catálogo de Imovéis</h1>
+</header>
+<main>
+    <section class="section-cadastro"> 
+        <legend>Cadastro de Imóveis</legend>
+
+        <form action="" id="formulario">
+            <div>
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" name="titulo" placeholder="Título do imóvel" required>
+            </div>
+            <div>
+                <label for="bairro">Bairro:</label>
+                <input type="text" id="bairro" name="bairro" placeholder="Bairro do imóvel" required>
+            </div>
+            <div>
+                <label for="preco">Preço:</label>
+                <input type="number" id="preco" name="preco" min="1" step="0.01" placeholder="Preço do imóvel" required>
+            </div>
+            <div>
+                <label for="quarto">Número de Quartos:</label>
+                <input type="number" id="quarto" name="quarto" min="1" step="1" placeholder="Número de quartos" required>
+            </div>
+            <div>
+                <label for="imagem">URL da Imagem:</label>
+                <input type="text" id="imagem" name="imagem" placeholder="URL da imagem">
+            </div>
+            <button class="button button-cadastro" type="submit">Cadastrar</button>
+                    
+        </form>
+    </section>
+<!-- Seção de listagem de imóveis -->
+    <section class="section-imovel imoveis-container"> <br> 
+        <article class="card card-imovel1">
+        <div> 
+            <h2>Imóvel 1</h2>
+            <img class="img" src="https://cdn.pixabay.com/photo/2016/11/18/17/46/house-1836070_640.jpg" alt="Imagem do imóvel 1">
+            <p>Apartamento Luxo</p>
+            <p>Bairro: Centro</p>
+            <p>R$ 500.000,00</p>
+            <p>3 quartos</p>
+            <button class="button button1" type="button">Excluir</button>
+        </div>
+        </article><br>
+
+        <article class="card card-imovel2">
+
+            <div>
+                <h2>Imóvel 2</h2>
+                <img class="img" src="https://cdn.pixabay.com/photo/2016/06/24/10/47/house-1477041_1280.jpg" alt="Imagem do imóvel 2">
+                <p>Casa de Campo</p>
+                <p>São José</p>
+                <p>R$ 350.000,00</p>
+                <p>4 quartos</p>
+                <button class="button button2" type="button">Excluir</button>
+            </div>
+        </article><br>
+            <article class="card card-imovel3">
+            <div>
+                <h2>Imóvel 3</h2>
+                <img class="img" src="https://img.magnific.com/fotos-gratis/casa-isolada-no-campo_1303-23773.jpg" alt="Imagem do imóvel 3">
+                <p>Cobertura Moderna</p>
+                <p>Boa Vista</p>
+                <p>R$ 750.000,00</p>
+                <p>5 quartos</p>
+                <button class="button button3" type="button">Excluir</button>
+            </div>
+        </article>
+    </section><br>
+
+</main>
+<br><br><br>
+<footer>
+    <p>© 2024 Catálogo de Imovéis. Todos os direitos reservados.</p>
+</footer>
+<script src="script.js"></script> 
+</body>
+</html>
+
+<!--Sites de inspiração QuintoAndar/ZapImoveis/VivaReal-->
