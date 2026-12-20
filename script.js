@@ -1,6 +1,4 @@
-
-
-// 1. Dados iniciais (usando exatamente as imagens e textos do seu HTML)
+// lista de imóveis iniciais
 const imoveisIniciais = [
     {
         id: 1,
@@ -8,7 +6,7 @@ const imoveisIniciais = [
         bairro: "Centro",
         preco: 500000,
         quarto: 3,
-        imagem: "https://cdn.pixabay.com/photo/2016/11/18/17/46/house-1836070_640.jpg"
+        imagem: "apartamento_luxo.jpg"
     },
     {
         id: 2,
@@ -16,7 +14,7 @@ const imoveisIniciais = [
         bairro: "São José",
         preco: 350000,
         quarto: 4,
-        imagem: "https://cdn.pixabay.com/photo/2016/06/24/10/47/house-1477041_1280.jpg"
+        imagem: "casa_campo.jpg"
     },
     {
         id: 3,
@@ -24,33 +22,32 @@ const imoveisIniciais = [
         bairro: "Boa Vista",
         preco: 750000,
         quarto: 5,
-        imagem: "https://img.magnific.com/fotos-gratis/casa-isolada-no-campo_1303-23773.jpg"
+        imagem: "cobertura_moderna.jpg"
     }
 ];
+// Recupera os imóveis do localStorage ou usa os iniciais
+let imoveis = JSON.parse(localStorage.getItem("catalogoImoveisAtual")) || imoveisIniciais;
 
-// 2. Carrega do localStorage ou usa os iniciais
-let imoveis = JSON.parse(localStorage.getItem("catalogoImoveis")) || imoveisIniciais;
-
-function salvarNoLocalStorage() {
-    localStorage.setItem("catalogoImoveis", JSON.stringify(imoveis));
+// Função para salvar os imóveis no localStorage
+function salvarNoLocalStorage(){
+    localStorage.setItem("catalogoImoveisAtual", JSON.stringify(imoveis));
 }
-
-// 3. Renderiza os cards mantendo as mesmas classes do seu HTML/CSS
+// Função para exibir os imóveis na tela
 function exibirImoveis() {
     const container = document.querySelector(".imoveis-container")
     container.innerHTML = "";
-
+// Verifica se há imóveis cadastrados com resposta adequada caso não haja nenhum
     if (imoveis.length === 0) {
         container.innerHTML = "<p>Nenhum imóvel cadastrado ainda</p>";
         return;
     }
-
+// Loop para criar os cards dos imóveis
     imoveis.forEach((imovel, index) => {
         const precoFormatado = Number(imovel.preco).toLocaleString("pt-BR", {
             style: "currency",
             currency: "BRL"
         });
-
+        // concatena o conteudo dos cards pegando a formatação HTML e CSS
         container.innerHTML += `
             <article class="card card-imovel${index + 1}">
                 <div>
@@ -67,25 +64,23 @@ function exibirImoveis() {
     });
 }
 
-// 4. Cadastrar novo imóvel pelo formulário
 const form = document.querySelector("#formulario");
-
+// Evento submit que previne carregamento da pagina
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
     const urlImagem = document.querySelector("#imagem").value.trim();
-    
+    // cria novo objeto/imovel
     const novoImovel = {
-        id: Date.now(), // Gera um ID único baseado no tempo
+        id: Date.now(), 
         titulo: document.querySelector("#titulo").value.trim(),
         bairro: document.querySelector("#bairro").value.trim(),
         preco: Number(document.querySelector("#preco").value),
         quarto: Number(document.querySelector("#quarto").value),
-        // Se deixar a URL vazia, coloca uma imagem padrão para não quebrar o card
         imagem: urlImagem || "https://cdn.pixabay.com/photo/2016/11/18/17/46/house-1836070_640.jpg"
         
     };
-    
+    // validação de campos para evitar caixas vazias e numeros invalidos
     if (!novoImovel.titulo || !novoImovel.bairro) {
         alert("Por favor, preencha todos os campos obrigatórios.");
         return;
@@ -100,19 +95,16 @@ form.addEventListener("submit", function (event) {
         return;
     }
 
-    imoveis.push(novoImovel);
-    salvarNoLocalStorage();
-    exibirImoveis();
-    form.reset();
+    imoveis.push(novoImovel);   // adcciona o novo imovel na lista original
+    salvarNoLocalStorage();     // salva no localSorage 
+    exibirImoveis();            // chama funcao para renderizar a lista dos imoveis atuais
+    form.reset();               // reseta o formulario 
 });
-
-// 5. Excluir imóvel ao clicar no botão
+// funcao para excluir os imoveis
 function excluirImovel(id) {
     imoveis = imoveis.filter(imovel => imovel.id !== id);
     salvarNoLocalStorage();
     exibirImoveis();
 }
-
-// Inicia a listagem assim que a página abre
+// permite remderizar a lista assim que abrir o arquivo, garantindo usuario visualizar imoveis 
 document.addEventListener("DOMContentLoaded", exibirImoveis);
-
