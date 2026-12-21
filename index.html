@@ -13,27 +13,27 @@
 </header>
 <main>
     <section class="section-cadastro"> 
-        <legend>Cadastro de Imóveis</legend>
+        <legend class="legend">Cadastro de Imóveis</legend>
 
         <form action="" id="formulario">
-            <div>
-                <label for="titulo">Título:</label>
+            <div class="divForm">
+                <label class="campo label" for="titulo">Título:</label>
                 <input type="text" id="titulo" name="titulo" placeholder="Título do imóvel" required>
             </div>
-            <div>
-                <label for="bairro">Bairro:</label>
+            <div class="divForm">
+                <label class="campo label" for="bairro">Bairro:</label>
                 <input type="text" id="bairro" name="bairro" placeholder="Bairro do imóvel" required>
             </div>
-            <div>
-                <label for="preco">Preço:</label>
+            <div class="divForm">
+                <label class="campo label" for="preco">Preço:</label>
                 <input type="number" id="preco" name="preco" min="1" step="0.01" placeholder="Preço do imóvel" required>
             </div>
-            <div>
-                <label for="quarto">Número de Quartos:</label>
+            <div class="divForm">
+                <label class="campo label" for="quarto">Número de Quartos:</label>
                 <input type="number" id="quarto" name="quarto" min="1" step="1" placeholder="Número de quartos" required>
             </div>
-            <div>
-                <label for="imagem">URL da Imagem:</label>
+            <div class="divForm">
+                <label class="campo label" for="imagem">URL da Imagem:</label>
                 <input type="text" id="imagem" name="imagem" placeholder="URL da imagem">
             </div>
             <button class="button button-cadastro" type="submit">Cadastrar</button>

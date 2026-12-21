@@ -11,7 +11,7 @@ main {
 }
 
 .card{
-    margin: 10px;
+    margin: 20px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -67,4 +67,35 @@ body{
 
 .button2{
     margin-top: 45px;
+}
+
+#formulario{
+    margin: 5px;
+    display: block;
+}
+
+.divForm{
+    display: grid;
+    margin: 8px;
+}
+
+.legend{
+    text-align: center;
+    margin-bottom: 10px 0px 10px 0px;
+    padding-top: 10px;
+    font-weight: bold;
+
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.section-cadastro{
+    display: block;
+    margin: 20px;
+    background-color: #fd9f69;
+    height: 320px;
 }
