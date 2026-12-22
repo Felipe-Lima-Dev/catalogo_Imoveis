@@ -95,8 +95,8 @@ form.addEventListener("submit", function (event) {
         return;
     }
 
-    imoveis.push(novoImovel);   // adcciona o novo imovel na lista original
-    salvarNoLocalStorage();     // salva no localSorage 
+    imoveis.push(novoImovel);   // adiciona o novo imovel na lista original
+    salvarNoLocalStorage();     // salva no localStorage 
     exibirImoveis();            // chama funcao para renderizar a lista dos imoveis atuais
     form.reset();               // reseta o formulario 
 });
@@ -106,5 +106,5 @@ function excluirImovel(id) {
     salvarNoLocalStorage();
     exibirImoveis();
 }
-// permite remderizar a lista assim que abrir o arquivo, garantindo usuario visualizar imoveis 
+// permite renderizar a lista assim que abrir o arquivo, garantindo usuario visualizar imoveis 
 document.addEventListener("DOMContentLoaded", exibirImoveis);
