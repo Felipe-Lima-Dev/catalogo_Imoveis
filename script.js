@@ -6,7 +6,7 @@ const imoveisIniciais = [
         bairro: "Centro",
         preco: 500000,
         quarto: 3,
-        imagem: "apartamento_luxo.jpg"
+        imagem: "img/apartamento_luxo.jpg"
     },
     {
         id: 2,
@@ -14,7 +14,7 @@ const imoveisIniciais = [
         bairro: "São José",
         preco: 350000,
         quarto: 4,
-        imagem: "casa_campo.jpg"
+        imagem: "img/casa_campo.jpg"
     },
     {
         id: 3,
@@ -22,7 +22,7 @@ const imoveisIniciais = [
         bairro: "Boa Vista",
         preco: 750000,
         quarto: 5,
-        imagem: "cobertura_moderna.jpg"
+        imagem: "img/cobertura_moderna.jpg"
     }
 ];
 // Recupera os imóveis do localStorage ou usa os iniciais
@@ -77,7 +77,7 @@ form.addEventListener("submit", function (event) {
         bairro: document.querySelector("#bairro").value.trim(),
         preco: Number(document.querySelector("#preco").value),
         quarto: Number(document.querySelector("#quarto").value),
-        imagem: urlImagem || "https://cdn.pixabay.com/photo/2016/11/18/17/46/house-1836070_640.jpg"
+        imagem: urlImagem || "img/apartamento_luxo.jpg"
         
     };
     // validação de campos para evitar caixas vazias e numeros invalidos
